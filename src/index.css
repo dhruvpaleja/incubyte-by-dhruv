@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Incubyte tokens from incubyte.co (--ibc-ink #0A0A0D, --ibc-lime #D3FE73, --ibc-line #CFEAE1, Inclusive Sans), 8 Dec 2026 */
+@theme {
+  --color-ink: #0a0a0d;
+  --color-ink2: #141418;
+  --color-ink3: #1d1d23;
+  --color-lime: #d3fe73;
+  --color-line: #cfeae1;
+  --color-mist: #9a9aa3;
+  --color-paper: #ffffff;
+  --font-sans: "Inclusive Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { -webkit-font-smoothing: antialiased; background: #0a0a0d; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: #fff; background: #0a0a0d; }
+
+.display { font-weight: 400; letter-spacing: -0.035em; line-height: 1.02; }
+.h2 { font-weight: 400; letter-spacing: -0.03em; line-height: 1.06; }
+.eyebrow { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-lime); }
+.tabnum { font-variant-numeric: tabular-nums; }
+
+.hero-bg {
+  background:
+    radial-gradient(40% 50% at 85% 25%, rgba(211,254,115,.13), transparent 70%),
+    radial-gradient(35% 45% at 0% 100%, rgba(207,234,225,.08), transparent 70%),
+    #0a0a0d;
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+}
+.lime-mark { background: linear-gradient(transparent 58%, #d3fe73 58%, #d3fe73 92%, transparent 92%); }
+
+/* A4 sheet: 794 x 1123 CSS px (96 dpi) */
+.sheet {
+  width: 794px; height: 1123px; background: #fff; color: #0a0a0d;
+  font-family: var(--font-sans); position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.sheet-wrap { position: relative; width: 100%; }
+.sheet-scale { position: absolute; top: 0; left: 0; transform-origin: top left; }
+.paper-shadow { box-shadow: 0 30px 80px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06); }
+
+.print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; }
+  body > #root > *:not(.print-root) { display: none !important; }
+  .print-root { display: block !important; }
+  .print-root .sheet { page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-root .sheet:last-child { page-break-after: auto; break-after: auto; }
+}
